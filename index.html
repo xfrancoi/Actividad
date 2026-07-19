@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gran Final Intercontinental 2026: España vs Argentina</title>
+    <style>
+        :root {
+            /* Colores Principales */
+            --esp-red: #C60B1E;
+            --esp-yellow: #FBE122;
+            --arg-blue: #74ACDF;
+            --arg-white: #FFFFFF;
+            
+            /* Fondo Llamativo en Degradado Radial */
+            --bg-center: #1a253a; 
+            --bg-edge: #090b10;   
+            
+            /* Paneles y Tarjetas */
+            --card-bg: rgba(255, 255, 255, 0.03); 
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --shadow-strong: 0 10px 40px rgba(0, 0, 0, 0.6);
+            
+            /* UI Elements */
+            --danger-red: #ff4757;
+            --warning-yellow: #ffa502;
+            --text-main: #f3f4f6;
+            --text-muted: #a1a1aa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-edge) 100%);
+            background-attachment: fixed; 
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Encabezado */
+        header {
+            width: 100%;
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(116, 172, 223, 0.9) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(251, 225, 34, 0.9) 75%, rgba(198, 11, 30, 0.9) 100%);
+            box-shadow: var(--shadow-strong);
+            position: relative;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            color: #111;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(255,255,255,0.7);
+        }
+
+        .match-details {
+            font-size: 1.3rem;
+            color: #222;
+            font-weight: 700;
+            margin-top: 15px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 50px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid var(--panel-border);
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--panel-border);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .spain-card { border-top: 10px solid var(--esp-red); }
+        .argentina-card { border-top: 10px solid var(--arg-blue); }
+
+        .team-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 15px;
+        }
+
+        .team-title {
+            font-size: 2rem;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .spain-card .team-title { color: var(--esp-yellow); text-shadow: 0 0 10px rgba(251, 225, 34, 0.3); }
+        .argentina-card .team-title { color: var(--arg-blue); text-shadow: 0 0 10px rgba(116, 172, 223, 0.3); }
+
+        .lineup-type {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        li:hover { background-color: rgba(255,255,255,0.02); }
+        li:last-child { border-bottom: none; }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .jersey-number {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--text-muted);
+            width: 25px;
+            text-align: right;
+        }
+
+        .position {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.05);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        /* Disciplina */
+        .badge {
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-danger {
+            background-color: rgba(255, 71, 87, 0.15);
+            color: var(--danger-red);
+            border: 1px solid var(--danger-red);
+        }
+
+        .badge-warning {
+            background-color: rgba(255, 165, 2, 0.15);
+            color: var(--warning-yellow);
+            border: 1px solid var(--warning-yellow);
+        }
+
+        /* Votación / Predicción */
+        .prediction-section {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prediction-title {
+            position: relative; z-index: 1;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--esp-yellow), var(--arg-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .vote-buttons {
+            position: relative; z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .btn-vote {
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-vote-spain {
+            background-color: var(--esp-red);
+            color: white;
+            box-shadow: 0 6px 20px rgba(198, 11, 30, 0.5);
+        }
+
+        .btn-vote-spain:hover { transform: scale(1.05); background-color: #e00f24; }
+
+        .btn-vote-arg {
+            background-color: var(--arg-blue);
+            color: black;
+            box-shadow: 0 6px 20px rgba(116, 172, 223, 0.5);
+        }
+
+        .btn-vote-arg:hover { transform: scale(1.05); background-color: #8cc3f7; }
+
+        .btn-vote:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .results-bar-container {
+            display: none; 
+            position: relative; z-index: 1;
+            width: 100%;
+            max-width: 700px;
+            margin: 25px auto 0 auto;
+        }
+
+        .progress-track {
+            height: 35px;
+            width: 100%;
+            background-color: #090b10;
+            border-radius: 50px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: inset 0 3px 10px rgba(0,0,0,0.7);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .progress-spain {
+            height: 100%;
+            background: linear-gradient(90deg, #990816, var(--esp-red));
+            transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .progress-arg {
+            height: 100%;
+            background: linear-gradient(90deg, var(--arg-blue), #5a8cb8);
+            transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            color: black;
+        }
+
+        .thanks-message {
+            position: relative; z-index: 1;
+            font-weight: bold;
+            color: var(--esp-yellow);
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* Ruleta */
+        .roulette-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--panel-border);
+        }
+
+        .roulette-wrapper {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 30px solid #ff4757;
+            z-index: 10;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.7));
+        }
+
+        canvas {
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            background: #111;
+            border: 8px solid #222;
+        }
+
+        .btn-spin {
+            background: linear-gradient(90deg, #990816, var(--esp-red), var(--arg-blue), #5a8cb8);
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 25px;
+        }
+
+        .btn-spin:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 35px rgba(255,255,255,0.1);
+            background-position: right center;
+        }
+
+        .btn-spin:active { transform: scale(0.98); }
+
+        .result-display {
+            margin-top: 25px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            min-height: 40px;
+            text-align: center;
+            background: rgba(255,255,255,0.03);
+            padding: 10px 30px;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+            background: #050608;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: var(--arg-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--esp-yellow); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>La Final del Siglo</h1>
+        <p class="match-details">
+            📅 Domingo, 19 de Julio, 2026 | 🏟️ Estadio Lusail
+        </p>
+        <p style="color: #222; font-weight: 600; margin-top: 10px; font-size: 1.1rem;">
+            España vs Argentina - Gran Final Intercontinental
+        </p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Alineaciones -->
+        <section>
+            <div class="section-header">
+                <span>👥</span>
+                <h2>Alineaciones Probables</h2>
+            </div>
+            <div class="grid-two-columns">
+                
+                <div class="team-card spain-card">
+                    <div class="team-header">
+                        <span style="font-size: 2.5rem;">🇪🇸</span>
+                        <h2 class="team-title">España</h2>
+                    </div>
+                    <span class="lineup-type">Sistema: 1-4-3-3 (Probable)</span>
+                    <ul>
+                        <li><div class="player-info"><span class="jersey-number">1</span><span>Unai Simón</span></div> <span class="position">POR</span></li>
+                        <li><div class="player-info"><span class="jersey-number">2</span><span>Dani Carvajal</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">3</span><span>Robin Le Normand</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">14</span><span>Aymeric Laporte</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">24</span><span>Marc Cucurella</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">16</span><span>Rodri Hernández</span></div> <span class="position">MCD</span></li>
+                        <li><div class="player-info"><span class="jersey-number">8</span><span>Fabián Ruiz</span></div> <span class="position">MC</span></li>
+                        <li><div class="player-info"><span class="jersey-number">10</span><span>Dani Olmo</span></div> <span class="position">MCO</span></li>
+                        <li><div class="player-info"><span class="jersey-number">19</span><span>Lamine Yamal</span></div> <span class="position">ED</span></li>
+                        <li><div class="player-info"><span class="jersey-number">17</span><span>Nico Williams</span></div> <span class="position">EI</span></li>
+                        <li><div class="player-info"><span class="jersey-number">7</span><span>Álvaro Morata</span></div> <span class="position">DC</span></li>
+                    </ul>
+                </div>
+
+                <div class="team-card argentina-card">
+                    <div class="team-header">
+                        <span style="font-size: 2.5rem;">🇦🇷</span>
+                        <h2 class="team-title">Argentina</h2>
+                    </div>
+                    <span class="lineup-type">Sistema: 1-4-3-3 (Probable)</span>
+                    <ul>
+                        <li><div class="player-info"><span class="jersey-number">23</span><span>E. Martínez</span></div> <span class="position">POR</span></li>
+                        <li><div class="player-info"><span class="jersey-number">4</span><span>Nahuel Molina</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">13</span><span>Cristian Romero</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">19</span><span>N. Otamendi</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">3</span><span>N. Tagliafico</span></div> <span class="position">DEF</span></li>
+                        <li><div class="player-info"><span class="jersey-number">7</span><span>Rodrigo De Paul</span></div> <span class="position">MC</span></li>
+                        <li><div class="player-info"><span class="jersey-number">24</span><span>Enzo Fernández</span></div> <span class="position">MCD</span></li>
+                        <li><div class="player-info"><span class="jersey-number">20</span><span>A. Mac Allister</span></div> <span class="position">MC</span></li>
+                        <li><div class="player-info"><span class="jersey-number">10</span><span>Lionel Messi</span></div> <span class="position">ED</span></li>
+                        <li><div class="player-info"><span class="jersey-number">9</span><span>Julián Álvarez</span></div> <span class="position">DC</span></li>
+                        <li><div class="player-info"><span class="jersey-number">22</span><span>Lautaro Martínez</span></div> <span class="position">EI</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disciplina -->
+        <section>
+            <div class="section-header">
+                <span>📋</span>
+                <h2>Reporte Disciplinario y Bajas</h2>
+            </div>
+            <div class="grid-two-columns">
+                <div class="team-card spain-card">
+                    <h3 style="color: var(--esp-yellow); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; margin-top: 0;">Situación Plantel (España)</h3>
+                    <ul>
+                        <li><span>Robin Le Normand</span> <span class="badge badge-warning">⚠ Riesgo (1 Amarilla)</span></li>
+                        <li><span>Rodri Hernández</span> <span class="badge badge-warning">⚠ Riesgo (1 Amarilla)</span></li>
+                        <li><span>Jesús Navas</span> <span class="badge badge-danger">🛑 Suspendido</span></li>
+                    </ul>
+                </div>
+
+                <div class="team-card argentina-card">
+                    <h3 style="color: var(--arg-blue); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; margin-top: 0;">Situación Plantel (Argentina)</h3>
+                    <ul>
+                        <li><span>Cristian Romero</span> <span class="badge badge-warning">⚠ Riesgo (1 Amarilla)</span></li>
+                        <li><span>Rodrigo De Paul</span> <span class="badge badge-warning">⚠ Riesgo (1 Amarilla)</span></li>
+                        <li><span>Gonzalo Montiel</span> <span class="badge badge-danger">🛑 Suspendido</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predicción / Votación -->
+        <section class="prediction-section">
+            <h2 class="prediction-title">El Voto de la Afición</h2>
+            <p style="position: relative; z-index: 1; color: var(--text-muted);">Súmate a la tendencia global. ¿Qué selección tiene más fe de su hinchada hoy?</p>
+            
+            <div class="vote-buttons" id="voteArea">
+                <button class="btn-vote btn-vote-spain" onclick="castVote('spain')">🇪🇸 Votar España</button>
+                <button class="btn-vote btn-vote-arg" onclick="castVote('argentina')">🇦🇷 Votar Argentina</button>
+            </div>
+
+            <div class="results-bar-container" id="resultsContainer">
+                <div class="progress-track">
+                    <div id="barSpain" class="progress-spain">0%</div>
+                    <div id="barArg" class="progress-arg">0%</div>
+                </div>
+                <div class="thanks-message" id="thanksMsg"></div>
+            </div>
+        </section>
+
+        <!-- Ruleta del Destino -->
+        <section class="roulette-section">
+            <div class="section-header" style="border: none; justify-content: center;">
+                <span>🔮</span>
+                <h2 style="margin: 0;">La Ruleta del Destino</h2>
+            </div>
+            <p style="color: var(--text-muted); margin-top: 0;">Consulta al oráculo del fútbol para una simulación rápida del ganador.</p>
+            
+            <div class="roulette-wrapper">
+                <div class="pointer"></div>
+                <canvas id="wheel" width="380" height="380"></canvas>
+            </div>
+
+            <button class="btn-spin" id="spinBtn">Girar y Simular</button>
+            <div class="result-display" id="resultText">Esperando giro...</div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Final Intercontinental de Selecciones. Datos con fines ilustrativos.</p>
+        <div class="footer-links">
+            <span>✉️ Contacto: <a href="mailto:prensa@finalintercontinental.com">prensa@finalintercontinental.com</a></span>
+            <span>📱 Síguenos: <a href="#ficticio">@FinalIntercontinental2026</a></span>
+        </div>
+    </footer>
+
+    <script>
+        /* === SISTEMA DE VOTACIÓN === */
+        let votesSpain = 15201;
+        let votesArgentina = 16895;
+
+        function castVote(team) {
+            if (team === 'spain') { votesSpain++; } else { votesArgentina++; }
+
+            const totalVotes = votesSpain + votesArgentina;
+            const pctSpain = Math.round((votesSpain / totalVotes) * 100);
+            const pctArg = 100 - pctSpain;
+
+            document.querySelectorAll('.btn-vote').forEach(btn => btn.disabled = true);
+
+            const container = document.getElementById('resultsContainer');
+            container.style.display = 'block';
+
+            const barSpain = document.getElementById('barSpain');
+            const barArg = document.getElementById('barArg');
+            
+            setTimeout(() => {
+                barSpain.style.width = `${pctSpain}%`;
+                barSpain.innerText = `${pctSpain}% España`;
+                
+                barArg.style.width = `${pctArg}%`;
+                barArg.innerText = `Argentina ${pctArg}%`;
+            }, 100);
+
+            const selectedTeamText = team === 'spain' ? 'España 🇪🇸' : 'Argentina 🇦🇷';
+            document.getElementById('thanksMsg').innerText = `¡Predicción registrada! Has votado por ${selectedTeamText}.`;
+        }
+
+        /* === SISTEMA DE LA RULETA (CORREGIDO) === */
+        const canvas = document.getElementById('wheel');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spinBtn');
+        const resultText = document.getElementById('resultText');
+
+        // Segmentos intercalados con banderas y colores correctos
+        const options = [
+            { name: "España 🇪🇸", color: "#C60B1E", textColor: "#FBE122" },
+            { name: "Argentina 🇦🇷", color: "#74ACDF", textColor: "#000000" },
+            { name: "España 🇪🇸", color: "#FBE122", textColor: "#C60B1E" },
+            { name: "Argentina 🇦🇷", color: "#FFFFFF", textColor: "#74ACDF" },
+            { name: "España 🇪🇸", color: "#C60B1E", textColor: "#FBE122" },
+            { name: "Argentina 🇦🇷", color: "#74ACDF", textColor: "#000000" },
+            { name: "España 🇪🇸", color: "#FBE122", textColor: "#C60B1E" },
+            { name: "Argentina 🇦🇷", color: "#FFFFFF", textColor: "#74ACDF" }
+        ];
+
+        const numSegments = options.length;
+        const segmentAngle = (2 * Math.PI) / numSegments;
+        let currentAngle = 0;
+        let isSpinning = false;
+
+        // Función para dibujar la ruleta en Canvas
+        function drawWheel() {
+            const radius = canvas.width / 2;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar fondo de seguridad
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(radius, radius, radius, 0, 2 * Math.PI);
+            ctx.fillStyle = '#111';
+            ctx.fill();
+            ctx.restore();
+
+            // Dibujar rebanadas (slices)
+            for (let i = 0; i < numSegments; i++) {
+                const angle = currentAngle + i * segmentAngle;
+                
+                ctx.beginPath();
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 10, angle, angle + segmentAngle);
+                ctx.fillStyle = options[i].color;
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+                ctx.stroke();
+
+                // Añadir texto
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(angle + segmentAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = options[i].textColor;
+                ctx.font = "bold 16px 'Segoe UI', sans-serif";
+                ctx.fillText(options[i].name, radius - 35, 6);
+                ctx.restore();
+            }
+
+            // Centro cosmético de la ruleta
+            ctx.beginPath();
+            ctx.arc(radius, radius, 30, 0, 2 * Math.PI);
+            ctx.fillStyle = '#050608';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.arc(radius, radius, 5, 0, 2 * Math.PI);
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            ctx.fill();
+        }
+
+        // Animación de giro
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+
+            isSpinning = true;
+            resultText.innerText = "Simulando fuerzas mundiales...";
+            resultText.style.color = "var(--text-muted)";
+            spinBtn.disabled = true;
+            
+            const spinCircles = 6 + Math.floor(Math.random() * 4); // 6 a 10 vueltas
+            const extraAngle = Math.random() * (2 * Math.PI);
+            const totalRotation = spinCircles * 2 * Math.PI + extraAngle;
+            
+            let start = null;
+            const duration = 5000; // 5 segundos de tensión
+
+            function animate(timestamp) {
+                if (!start) start = timestamp;
+                const progress = timestamp - start;
+
+                const t = Math.min(progress / duration, 1);
+                const easeOut = 1 - Math.pow(1 - t, 4); 
+
+                const angleFrame = easeOut * totalRotation;
+                currentAngle = angleFrame % (2 * Math.PI);
+
+                drawWheel();
+
+                if (progress < duration) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    determineWinner(currentAngle);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        });
+
+        // Determinar qué opción cae en el puntero (arriba, 270 grados / 1.5 * Math.PI)
+        function determineWinner(finalAngle) {
+            const pointerAngle = 1.5 * Math.PI;
+            
+            let winningIndex = Math.floor((pointerAngle - finalAngle + 2 * Math.PI) % (2 * Math.PI) / segmentAngle);
+            winningIndex = (winningIndex + numSegments) % numSegments;
+
+            const winner = options[winningIndex];
+            
+            if (winner.name.includes("Argentina")) {
+                 resultText.innerHTML = `¡Simulación mística: Gana <span style="color:var(--arg-blue)">${winner.name}</span>!`;
+            } else {
+                 resultText.innerHTML = `¡Simulación mística: Gana <span style="color:var(--esp-yellow)">${winner.name}</span>!`;
+            }
+            
+            setTimeout(() => {
+                alert(`🔮 El Destino ha girado:\n\nSegún la simulación mística, la energía del fútbol favorece a ${winner.name} para levantar el trofeo.`);
+            }, 300);
+        }
+
+        // Cargar por primera vez
+        drawWheel();
+    </script>
+</body>
+</html>
